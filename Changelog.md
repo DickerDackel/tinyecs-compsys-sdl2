@@ -1,3 +1,6 @@
+# v0.0.7
+- The rotation fix that didn't fix
+
 # v0.0.6
 - Fixed wrong pivot point of scaled sprites
 

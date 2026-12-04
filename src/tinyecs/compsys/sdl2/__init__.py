@@ -187,10 +187,6 @@ def _draw_sprite(sprite: TSprite, prsa: PRSA) -> None:
         dstrect.height *= prsa.scale
 
         anchor = sprite.anchor * prsa.scale if sprite.anchor else dstrect.center
-        if sprite.anchor:
-            anchor = sprite.anchor * prsa.scale
-        else:
-            anchor = dstrect.center
 
     pos = prsa.pos + prsa.offset + dstrect.center - anchor
     dstrect = dstrect.move_to(center=glm.round(pos))
@@ -202,7 +198,7 @@ def _draw_sprite(sprite: TSprite, prsa: PRSA) -> None:
     texture.draw(srcrect=sprite.srcrect,
                  dstrect=dstrect,
                  angle=angle,
-                 origin=sprite.anchor,
+                 origin=anchor,
                  flip_x=sprite.flip_x,
                  flip_y=sprite.flip_y)
 
