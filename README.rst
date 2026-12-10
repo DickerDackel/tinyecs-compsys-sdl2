@@ -1,6 +1,11 @@
 tinyecs-compsys-sdl2
 ====================
 
+.. warning::
+   This is released under the _"release early, release often"_ model, there is
+   a reason the version numbers are so low.  Things are somewhat solid, but
+   expect breakage.
+
 ``tinyecs.compsys.sdl2`` provides systems and components dealing with
 the ``pygame-ce`` SDL2 rendering backend.  It covers topics around textures,
 sprites, ...
