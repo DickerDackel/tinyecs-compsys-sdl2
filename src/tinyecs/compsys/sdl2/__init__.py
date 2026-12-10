@@ -11,7 +11,7 @@ from glm import vec2
 from pgcooldown import LerpThing
 from tinyecs import EntityID
 from tinyecs.compsys import Comp
-from tinyecs.compsys.dynamics import PRSA
+from tinyecs.compsys.dynamics import PRSA, angle_to_degrees
 
 
 type Vector = pygame.Vector2 | glm.vec2 | Sequence[float]
@@ -27,8 +27,6 @@ extend_enum(Comp, 'TINT_COLOR')
 extend_enum(Comp, 'TINT_SPRITE')
 extend_enum(Comp, 'WANTS_MOUSE')
 extend_enum(Comp, 'WORLD')
-
-use_radians = False
 
 
 class TSprite:
@@ -190,9 +188,7 @@ def _draw_sprite(sprite: TSprite, prsa: PRSA) -> None:
     pos = prsa.pos + prsa.offset + dstrect.center - anchor
     dstrect = dstrect.move_to(center=glm.round(pos))
 
-    angle = prsa.rotation + sprite.angle
-    if use_radians:
-        angle = glm.degrees(angle)
+    angle = angle_to_degrees(prsa.rotation + sprite.angle)
 
     texture.draw(srcrect=sprite.srcrect,
                  dstrect=dstrect,
