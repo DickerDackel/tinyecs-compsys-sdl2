@@ -1,3 +1,11 @@
+# v0.0.8
+
+- Starting with this release, I'll upload all tinyecs-compsys-* packages when
+  one has relevant updates, to always provide an easy method to make sure all
+  packages belong with each other.
+- A new concept to deal with degrees and radians has been introduced.
+- Minor doc updates and cleanups
+
 # v0.0.7
 - The rotation fix that didn't fix
 
